@@ -35,8 +35,8 @@
 
   <div class="page-head">
     <h1 class="page-title"><span data-lang="ko">프로젝트</span><span data-lang="en">Projects</span></h1>
-    <p class="lead" data-lang="ko">연구, 산업 현장, 수업에서 진행한 작업입니다.</p>
-    <p class="lead" data-lang="en">Work from research, industry, and coursework.</p>
+    <p class="lead" data-lang="ko">연구, 산업 현장, 수업, 대회에서 진행한 작업입니다.</p>
+    <p class="lead" data-lang="en">Work from research, industry, coursework, and competitions.</p>
   </div>
 
   <h2 class="sec-h"><span data-lang="ko">연구 · 산업</span><span data-lang="en">Research and industry</span></h2>
@@ -168,6 +168,48 @@
       <p data-lang="ko">ARIMA, GARCH, LSTM을 비교했습니다. 평균 움직임은 ARIMA로 충분했고, 변동성은 GARCH를 더해야 설명됐습니다.</p>
       <p data-lang="en">Compared ARIMA, GARCH, and LSTM. ARIMA was enough for the mean; explaining volatility required adding GARCH.</p>
       <div class="tags"><span>ARIMA</span><span>GARCH</span><span>LSTM</span></div>
+    </div>
+  </div>
+
+  <h2 class="sec-h"><span data-lang="ko">대회</span><span data-lang="en">Competitions</span></h2>
+
+  <div class="entries">
+    <div class="when">2026</div>
+    <div class="what">
+      <h3 id="churn-ltv"><span data-lang="ko">고객 이탈 및 생애가치(LTV) 예측</span><span data-lang="en">Customer churn and lifetime value (LTV) prediction</span></h3>
+      <p class="where"><span data-lang="ko">제2회 데이터 분석 경진대회 · SAS 우수상(기업우수상)</span><span data-lang="en">2nd Data Analytics Competition · SAS Excellence Award (Corporate Excellence Award)</span></p>
+      <p data-lang="ko">고객 정보, 구매 이력, 금융 정보를 바탕으로 한 달 안에 이탈할 확률과 향후 1년의 생애가치를 함께 예측하는 프로젝트입니다. 이탈 확률을 먼저 예측하고, 그 결과를 생애가치 예측의 입력으로 연결했습니다.</p>
+      <p data-lang="en">A project that predicts both the probability of churn within a month and lifetime value over the next year from customer profiles, purchase history, and financial data. The churn prediction is made first and then feeds the lifetime value model.</p>
+      <ul data-lang="ko">
+        <li>고객 6만 명과 거래 약 108만 건을 분석해 구매 행동, 금융 건전성, 두 요인의 상호작용을 피처로 설계</li>
+        <li>CatBoost, LightGBM, XGBoost를 순위 평균으로 결합해 이탈 예측 AUC 약 0.80(5-fold 교차검증)</li>
+        <li>소수의 고객에게 금액이 몰린 생애가치 분포에 맞춰 Tweedie·Gamma 회귀 모델을 앙상블</li>
+      </ul>
+      <ul data-lang="en">
+        <li>Analysed 60,000 customers and about 1.08 million transactions, and built features on purchase behaviour, financial health, and how the two interact</li>
+        <li>Combined CatBoost, LightGBM, and XGBoost by rank averaging, reaching a churn AUC of about 0.80 in 5-fold cross-validation</li>
+        <li>Ensembled Tweedie and Gamma regression models to suit a lifetime value distribution concentrated in a few customers</li>
+      </ul>
+      <div class="tags"><span>CatBoost</span><span>LightGBM</span><span>XGBoost</span><span>Optuna</span><span>SAS Viya</span></div>
+    </div>
+
+    <div class="when">2026</div>
+    <div class="what">
+      <h3 id="solar"><span data-lang="ko">태양광 발전량 예측</span><span data-lang="en">Solar power generation forecasting</span></h3>
+      <p class="where"><span data-lang="ko">POSTECH OIBC × 제6회 AI·데이터사이언스 경진대회 · 팀 참가</span><span data-lang="en">POSTECH OIBC × 6th AI &amp; Data Science Competition · team entry</span></p>
+      <p data-lang="ko">전국 태양광 발전소 253곳을 두 그룹으로 묶고, 그룹별 시간당 발전량을 하루 전에 예측하는 프로젝트입니다. 기상예보로 발전량을 예측하고, 예측이 빗나갈 때 생기는 정산 손실을 줄이는 것이 목표였습니다.</p>
+      <p data-lang="en">A project that splits 253 solar plants across Korea into two groups and forecasts each group’s hourly output a day ahead. The goal was to predict generation from weather forecasts and reduce the settlement loss caused by forecast errors.</p>
+      <ul data-lang="ko">
+        <li>발전소마다 다른 기록 기간, 장기간 0으로 남은 발전량, 예보 누락을 조사해 학습과 검증 방식을 설계</li>
+        <li>LightGBM, CNN, GRU, TCN 등 21개 설정을 비교하고, CNN 예측 3개를 평균해 기준 LightGBM보다 검증 손실을 15.4% 줄임</li>
+        <li>남은 오차의 주된 원인이 여러 발전소에 함께 영향을 주는 구름 예보 오차임을 확인하고, 외부 기상예보(GFS)의 습도 정보를 추가</li>
+      </ul>
+      <ul data-lang="en">
+        <li>Investigated uneven record lengths, long stretches of zero output, and missing forecasts to design training and validation</li>
+        <li>Compared 21 setups including LightGBM, CNN, GRU, and TCN; averaging three CNN runs cut validation loss by 15.4% against the LightGBM baseline</li>
+        <li>Traced most of the remaining error to cloud forecast errors shared across plants, and added humidity data from an external weather forecast (GFS)</li>
+      </ul>
+      <div class="tags"><span>Python</span><span>CNN</span><span>TCN</span><span>LightGBM</span><span>GFS</span></div>
     </div>
   </div>
 
