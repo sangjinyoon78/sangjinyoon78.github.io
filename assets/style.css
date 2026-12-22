@@ -133,6 +133,7 @@ html[lang="en"] [data-lang="ko"] { display: none !important; }
   display: flex;
 }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo a { display: block; height: 100%; cursor: zoom-in; }
 
 .social { display: flex; gap: 14px; margin-top: 16px; }
 .social a { color: var(--fg-2); display: inline-flex; }
