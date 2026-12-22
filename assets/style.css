@@ -1,0 +1,349 @@
+/* ==========================================================================
+   개인 웹페이지 공용 스타일
+   액센트 색은 아래 --accent 세 줄만 바꾸면 사이트 전체가 따라갑니다.
+   ========================================================================== */
+
+:root {
+  --accent: #534AB7;
+  --accent-soft: #EEEDFE;
+  --accent-ink: #3C3489;
+
+  --bg: #ffffff;
+  --fg: #1a1917;
+  --fg-2: #4a4945;
+  --fg-3: #7c7a73;
+  --rule: #e2ded4;
+  --block: #f5f3ee;
+  --block-line: #dcd8cf;
+  --footer-bg: #232320;
+  --footer-fg: #a8a59c;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+               "Pretendard", "Malgun Gothic", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+main { flex: 1 0 auto; padding-bottom: 8px; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 28px; width: 100%; }
+
+/* ==========================================================================
+   언어 전환 — <html lang> 값에 따라 한쪽만 보입니다.
+   본문에서는 같은 내용을 data-lang="ko" / data-lang="en" 두 벌로 씁니다.
+   ========================================================================== */
+
+html[lang="ko"] [data-lang="en"],
+html[lang="en"] [data-lang="ko"] { display: none !important; }
+
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--fg-3);
+  margin: -6px -7px;
+}
+
+/* 좁은 화면에서도 누를 수 있도록 여백으로 클릭 영역을 넓힙니다. */
+.lang button {
+  background: none;
+  border: 0;
+  padding: 7px;
+  margin: 0;
+  font: inherit;
+  line-height: 1;
+  color: var(--fg-3);
+  cursor: pointer;
+}
+.lang button:hover { color: var(--accent); }
+.lang button.on { color: var(--accent); font-weight: 600; }
+
+/* ---------- 상단 내비게이션 ---------- */
+
+.nav { border-bottom: 2px solid var(--accent); }
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  min-height: 54px;
+  padding: 8px 28px;
+}
+
+.nav-brand {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+}
+.nav-brand:hover { color: var(--accent); text-decoration: none; }
+
+.nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
+
+.nav-links a { color: var(--fg-2); font-size: 15px; }
+.nav-links a[aria-current="page"] { color: var(--accent); font-weight: 500; }
+
+/* ---------- 첫 화면 (소개 + 관심 분야) ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  padding: 44px 0 8px;
+}
+
+.photo {
+  background: var(--block);
+  border: 1px solid var(--block-line);
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  display: flex;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.social { display: flex; gap: 14px; margin-top: 16px; }
+.social a { color: var(--fg-2); display: inline-flex; }
+.social a:hover { color: var(--accent); }
+.social svg { width: 19px; height: 19px; display: block; }
+
+.name {
+  margin: -6px 0 4px;
+  font-size: clamp(28px, 6vw, 34px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.name b { font-weight: 700; }
+.name .family { color: var(--fg-3); }
+
+.tag {
+  margin: 0 0 18px;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: var(--fg-3);
+  letter-spacing: -0.02em;
+}
+
+.bio { margin: 0 0 14px; font-size: 15px; color: var(--fg-2); }
+.bio strong { font-weight: 600; color: var(--fg); }
+
+.pills { margin: 0; font-size: 15px; color: var(--fg-2); line-height: 2.1; }
+.pill {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  padding: 3px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* ---------- 첫 화면 하단 바로가기 ---------- */
+
+.quick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 40px 0 8px;
+  padding-top: 26px;
+  border-top: 1px solid var(--rule);
+}
+
+.quick a {
+  display: block;
+  border: 1px solid var(--block-line);
+  border-radius: 10px;
+  padding: 13px 15px;
+  color: var(--fg);
+  text-decoration: none;
+}
+.quick a:hover { border-color: var(--accent); text-decoration: none; }
+.quick strong { display: block; font-size: 15px; font-weight: 600; }
+.quick em {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--fg-3);
+}
+
+/* ---------- 하위 페이지 ---------- */
+
+.page-head { padding: 42px 0 4px; }
+
+.page-title {
+  margin: 0;
+  font-size: clamp(25px, 5vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.lead {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--fg-3);
+  max-width: 60ch;
+}
+
+.sec-h {
+  font-family: Georgia, "Times New Roman", "Apple SD Gothic Neo", serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--fg-2);
+  margin: 40px 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ---------- 항목 목록 (연도 | 내용) ---------- */
+
+.entries {
+  display: grid;
+  grid-template-columns: 138px minmax(0, 1fr);
+  gap: 22px;
+}
+
+.when {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--fg-3);
+  padding-top: 4px;
+  letter-spacing: -0.03em;
+}
+
+.what { min-width: 0; }
+.what h3 { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.5; }
+.what h4 { margin: 14px 0 0; font-size: 14.5px; font-weight: 600; line-height: 1.5; }
+.what h4 + p { margin-top: 2px; }
+.what h3 { scroll-margin-top: 20px; }
+.what h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.what h3 a:hover { color: var(--accent); }
+.what .where { margin: 1px 0 0; font-size: 14px; color: var(--fg-3); }
+.what p { margin: 6px 0 0; font-size: 14.5px; color: var(--fg-2); line-height: 1.7; }
+.what ul { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; color: var(--fg-2); }
+.what li { margin: 2px 0; line-height: 1.7; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tags > span {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  background: var(--block);
+  color: var(--fg-2);
+  border: 1px solid var(--block-line);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.links { margin-top: 10px; font-size: 14px; display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- 연락처 ---------- */
+
+.contact { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: 16px 22px; }
+.contact dt { font-size: 14px; color: var(--fg-3); }
+.contact dd { margin: 0; font-size: 15px; }
+.contact dd .note { display: block; font-size: 13px; color: var(--fg-3); margin-top: 1px; }
+
+/* ---------- 바닥글 ---------- */
+
+.foot { flex: 0 0 auto; margin-top: 56px; background: var(--footer-bg); }
+.foot p {
+  margin: 0;
+  padding: 14px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--footer-fg);
+}
+.foot a { color: var(--footer-fg); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- 좁은 화면 ---------- */
+
+@media (max-width: 660px) {
+  .wrap { padding: 0 20px; }
+  .nav-inner { justify-content: center; padding: 9px 20px; gap: 4px 14px; }
+  .nav-links { justify-content: center; gap: 4px 14px; }
+  .nav-links a { font-size: 14px; }
+
+  .hero { grid-template-columns: 1fr; gap: 22px; padding-top: 30px; }
+  .photo { max-width: 220px; }
+  .name { margin-top: 0; }
+
+  .page-head { padding-top: 30px; }
+
+  .entries { grid-template-columns: 1fr; gap: 4px; }
+  .when { padding-top: 0; margin-top: 22px; }
+  .entries > .when:first-of-type { margin-top: 0; }
+
+  .contact { grid-template-columns: 1fr; gap: 2px; }
+  .contact dt { margin-top: 16px; }
+  .contact > dt:first-of-type { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- 증서 보기 ---------- */
+
+.cert-box {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: 94vw;
+  max-height: 94vh;
+  overflow: visible;
+}
+.cert-box::backdrop { background: rgba(20, 20, 18, 0.72); }
+.cert-box img {
+  display: block;
+  max-width: min(900px, 94vw);
+  max-height: 86vh;
+  background: #fff;
+  border-radius: 8px;
+}
+.cert-box button {
+  display: block;
+  margin: 0 0 8px auto;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #1a1917;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
