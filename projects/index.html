@@ -101,7 +101,7 @@
 
     <div class="when">2026</div>
     <div class="what">
-      <h3 id="mobiscope"><a href="https://github.com/jayjoo21/vehicle-defect-agent" target="_blank" rel="noopener"><span data-lang="ko">MOBISCOPE — 차량 결함 조기 탐지 AI 에이전트</span><span data-lang="en">MOBISCOPE — early vehicle-defect detection agent</span></a></h3>
+      <h3 id="mobiscope"><a href="https://vehicle-defect-agent.onrender.com/" target="_blank" rel="noopener"><span data-lang="ko">MOBISCOPE — 차량 결함 조기 탐지 AI 에이전트</span><span data-lang="en">MOBISCOPE — early vehicle-defect detection agent</span></a></h3>
       <p class="where"><span data-lang="ko">서울대학교 데이터사이언스대학원 연구 인턴 · 5인 팀</span><span data-lang="en">Research internship, SNU Graduate School of Data Science · team of five</span></p>
       <p data-lang="ko">미국 NHTSA에 접수된 소비자 불만에서 리콜 이전의 결함 신호를 찾는 에이전트입니다. 저는 불만 원문을 조사 가능한 데이터로 바꾸는 구조화 모듈을 맡았습니다.</p>
       <p data-lang="en">An agent that looks for defect signals in US NHTSA consumer complaints before a recall is issued. I built the module that turns free-text complaints into structured data.</p>
@@ -135,23 +135,6 @@
   <div class="entries">
     <div class="when">2026</div>
     <div class="what">
-      <h3 id="churn-ltv"><span data-lang="ko">고객 이탈 및 생애가치(LTV) 예측</span><span data-lang="en">Customer churn and lifetime value (LTV) prediction</span></h3>
-      <p class="where"><span data-lang="ko">제2회 데이터 분석 경진대회 · SAS 우수상(기업우수상)</span><span data-lang="en">2nd Data Analytics Competition · SAS Excellence Award (Corporate Excellence Award)</span></p>
-      <p data-lang="ko">고객 정보, 구매 이력, 금융 정보로 한 달 안의 이탈 확률과 향후 1년의 생애가치를 예측하는 프로젝트입니다.</p>
-      <p data-lang="en">A project that predicts the probability of churn within a month and lifetime value over the next year from customer profiles, purchase history, and financial data.</p>
-      <ul data-lang="ko">
-        <li>채점식을 분석해 이탈 예측에 집중하고, 소비 추세와 금융 상태를 결합한 피처와 부스팅 모델 3종의 앙상블로 AUC를 0.793에서 0.80으로 개선</li>
-        <li>예측한 이탈 확률을 생애가치 모델의 입력으로 연결하고, 금액이 일부 고객에게 몰린 분포에 맞춰 Tweedie·Gamma 모델을 결합</li>
-      </ul>
-      <ul data-lang="en">
-        <li>Focused on churn after analysing the scoring formula, and raised AUC from 0.793 to 0.80 with features combining spending trends and financial status and an ensemble of three boosting models</li>
-        <li>Fed the predicted churn probability into the lifetime value model, and combined Tweedie and Gamma models to suit a distribution concentrated in a few customers</li>
-      </ul>
-      <div class="tags"><span>CatBoost</span><span>LightGBM</span><span>XGBoost</span><span>Optuna</span><span>SAS Viya</span></div>
-    </div>
-
-    <div class="when">2026</div>
-    <div class="what">
       <h3 id="solar"><span data-lang="ko">기상예보 기반 태양광 발전량 예측</span><span data-lang="en">Solar power forecasting from weather forecasts</span></h3>
       <p class="where"><span data-lang="ko">POSTECH OIBC × 제6회 AI·데이터사이언스 경진대회 · 팀 참가</span><span data-lang="en">POSTECH OIBC × 6th AI &amp; Data Science Competition · team entry</span></p>
       <p data-lang="ko">전국 태양광 발전소 253곳의 시간당 발전량을 하루 전에 예측해, 예측 오차로 생기는 정산 손실을 줄이는 프로젝트입니다.</p>
@@ -165,6 +148,23 @@
         <li>Used TabPFN and an AI weather forecast (AIFS) to derive a daily factor for sky clearness, correcting days when output was over- or under-predicted nationwide</li>
       </ul>
       <div class="tags"><span>XGBoost</span><span>TCN</span><span>CNN</span><span>TabPFN</span><span>AIFS</span></div>
+    </div>
+
+    <div class="when">2026</div>
+    <div class="what">
+      <h3 id="churn-ltv"><span data-lang="ko">고객 이탈 및 생애가치(LTV) 예측</span><span data-lang="en">Customer churn and lifetime value (LTV) prediction</span></h3>
+      <p class="where"><span data-lang="ko">제2회 데이터 분석 경진대회 · SAS 우수상(기업우수상)</span><span data-lang="en">2nd Data Analytics Competition · SAS Excellence Award (Corporate Excellence Award)</span></p>
+      <p data-lang="ko">고객 정보, 구매 이력, 금융 정보로 한 달 안의 이탈 확률과 향후 1년의 생애가치를 예측하는 프로젝트입니다.</p>
+      <p data-lang="en">A project that predicts the probability of churn within a month and lifetime value over the next year from customer profiles, purchase history, and financial data.</p>
+      <ul data-lang="ko">
+        <li>채점식을 분석해 이탈 예측에 집중하고, 소비 추세와 금융 상태를 결합한 피처와 부스팅 모델 3종의 앙상블로 AUC를 0.793에서 0.80으로 개선</li>
+        <li>예측한 이탈 확률을 생애가치 모델의 입력으로 연결하고, 금액이 일부 고객에게 몰린 분포에 맞춰 Tweedie·Gamma 모델을 결합</li>
+      </ul>
+      <ul data-lang="en">
+        <li>Focused on churn after analysing the scoring formula, and raised AUC from 0.793 to 0.80 with features combining spending trends and financial status and an ensemble of three boosting models</li>
+        <li>Fed the predicted churn probability into the lifetime value model, and combined Tweedie and Gamma models to suit a distribution concentrated in a few customers</li>
+      </ul>
+      <div class="tags"><span>CatBoost</span><span>LightGBM</span><span>XGBoost</span><span>Optuna</span><span>SAS Viya</span></div>
     </div>
 
     <div class="when">2026</div>
