@@ -178,17 +178,23 @@
     <div class="what">
       <h3 id="churn-ltv"><span data-lang="ko">고객 이탈 및 생애가치(LTV) 예측</span><span data-lang="en">Customer churn and lifetime value (LTV) prediction</span></h3>
       <p class="where"><span data-lang="ko">제2회 데이터 분석 경진대회 · SAS 우수상(기업우수상)</span><span data-lang="en">2nd Data Analytics Competition · SAS Excellence Award (Corporate Excellence Award)</span></p>
-      <p data-lang="ko">고객 정보, 구매 이력, 금융 정보를 바탕으로 한 달 안에 이탈할 확률과 향후 1년의 생애가치를 함께 예측하는 프로젝트입니다. 이탈 확률을 먼저 예측하고, 그 결과를 생애가치 예측의 입력으로 연결했습니다.</p>
-      <p data-lang="en">A project that predicts both the probability of churn within a month and lifetime value over the next year from customer profiles, purchase history, and financial data. The churn prediction is made first and then feeds the lifetime value model.</p>
+      <p data-lang="ko">고객 정보, 구매 이력, 금융 정보를 바탕으로 한 달 안에 이탈할 확률과 향후 1년의 생애가치(LTV)를 함께 예측하는 프로젝트입니다. 채점식을 먼저 분석해 이탈 예측에 집중했고, 피처 설계와 앙상블을 개선해 이탈 예측 AUC를 초기 0.793에서 0.80까지 높였습니다(5-fold 교차검증).</p>
+      <p data-lang="en">A project that predicts both the probability of churn within a month and lifetime value (LTV) over the next year from customer profiles, purchase history, and financial data. I analysed the scoring formula first and focused on churn, then raised churn AUC from an initial 0.793 to 0.80 in 5-fold cross-validation through feature design and ensembling.</p>
       <ul data-lang="ko">
-        <li>고객 6만 명과 거래 약 108만 건을 분석해 구매 행동, 금융 건전성, 두 요인의 상호작용을 피처로 설계</li>
-        <li>CatBoost, LightGBM, XGBoost를 순위 평균으로 결합해 이탈 예측 AUC 약 0.80(5-fold 교차검증)</li>
-        <li>소수의 고객에게 금액이 몰린 생애가치 분포에 맞춰 Tweedie·Gamma 회귀 모델을 앙상블</li>
+        <li><strong>전략:</strong> 채점식의 민감도를 계산해, 이탈 AUC를 0.01 올리는 효과가 LTV 오차를 10% 줄이는 효과의 약 16배임을 확인하고 이탈 모델에 집중</li>
+        <li><strong>데이터 분석:</strong> SAS Viya로 고객 6만 명과 거래 약 108만 건을 분석. 이탈 고객이 9.88%뿐인 불균형과, 최근성·빈도·금액만으로는 이탈 고객이 잘 구분되지 않는 점을 확인</li>
+        <li><strong>피처 설계:</strong> 거래 공백과 소비 추세를 연체, 신용점수, 예금 같은 금융 상태와 결합하고, 같은 소득군·지역 안에서의 상대 순위를 추가</li>
+        <li><strong>누수 방지:</strong> 범주형 변수의 타깃 인코딩을 out-of-fold 방식으로 계산하고, 이탈 비율을 유지한 5-fold로 검증</li>
+        <li><strong>앙상블:</strong> 트리 성장 방식이 다른 CatBoost, LightGBM, XGBoost를 Optuna로 튜닝해 시드 5개로 학습하고, 확률값 대신 순위를 평균해 모델 간 확률 척도 차이의 영향을 줄임</li>
+        <li><strong>LTV 연결:</strong> 예측한 이탈 확률로 만든 피처 3개를 LTV 모델에 넣고, 일부 고객에게 금액이 몰린 분포에 맞춰 Tweedie·Gamma 모델을 오차의 역수로 가중 평균</li>
       </ul>
       <ul data-lang="en">
-        <li>Analysed 60,000 customers and about 1.08 million transactions, and built features on purchase behaviour, financial health, and how the two interact</li>
-        <li>Combined CatBoost, LightGBM, and XGBoost by rank averaging, reaching a churn AUC of about 0.80 in 5-fold cross-validation</li>
-        <li>Ensembled Tweedie and Gamma regression models to suit a lifetime value distribution concentrated in a few customers</li>
+        <li><strong>Strategy:</strong> Measured the sensitivity of the scoring formula and found that a 0.01 gain in churn AUC was worth about 16 times a 10% cut in LTV error, so I concentrated on the churn model</li>
+        <li><strong>Analysis:</strong> Used SAS Viya to study 60,000 customers and about 1.08 million transactions. Only 9.88% churned, and recency, frequency, and spend alone barely separated them</li>
+        <li><strong>Features:</strong> Combined purchase gaps and spending trends with financial signals such as overdue days, credit score, and deposits, and added each customer’s rank within their income group and region</li>
+        <li><strong>Leakage control:</strong> Computed target encoding out of fold and validated with five folds that kept the churn rate constant</li>
+        <li><strong>Ensemble:</strong> Tuned CatBoost, LightGBM, and XGBoost, which grow trees differently, with Optuna, trained each on five seeds, and averaged ranks instead of probabilities to limit the effect of their different scales</li>
+        <li><strong>Link to LTV:</strong> Fed three features built from the predicted churn probability into the LTV model, and averaged Tweedie and Gamma models, weighted by inverse error, to suit a distribution concentrated in a few customers</li>
       </ul>
       <div class="tags"><span>CatBoost</span><span>LightGBM</span><span>XGBoost</span><span>Optuna</span><span>SAS Viya</span></div>
     </div>
@@ -197,17 +203,21 @@
     <div class="what">
       <h3 id="solar"><span data-lang="ko">태양광 발전량 예측</span><span data-lang="en">Solar power generation forecasting</span></h3>
       <p class="where"><span data-lang="ko">POSTECH OIBC × 제6회 AI·데이터사이언스 경진대회 · 팀 참가</span><span data-lang="en">POSTECH OIBC × 6th AI &amp; Data Science Competition · team entry</span></p>
-      <p data-lang="ko">전국 태양광 발전소 253곳을 두 그룹으로 묶고, 그룹별 시간당 발전량을 하루 전에 예측하는 프로젝트입니다. 기상예보로 발전량을 예측하고, 예측이 빗나갈 때 생기는 정산 손실을 줄이는 것이 목표였습니다.</p>
-      <p data-lang="en">A project that splits 253 solar plants across Korea into two groups and forecasts each group’s hourly output a day ahead. The goal was to predict generation from weather forecasts and reduce the settlement loss caused by forecast errors.</p>
+      <p data-lang="ko">전국 태양광 발전소 253곳을 두 그룹으로 묶고, 그룹별 시간당 발전량을 하루 전에 예측하는 프로젝트입니다. 예측이 빗나갈수록 정산금이 줄어드는 구조여서, 기상예보로 발전량을 예측하고 남은 오차의 원인을 찾아 줄이는 데 집중했습니다.</p>
+      <p data-lang="en">A project that splits 253 solar plants across Korea into two groups and forecasts each group’s hourly output a day ahead. Settlement falls as forecasts miss, so the work centred on predicting generation from weather forecasts, then finding and reducing the causes of the remaining error.</p>
       <ul data-lang="ko">
-        <li>발전소마다 다른 기록 기간, 장기간 0으로 남은 발전량, 예보 누락을 조사해 학습과 검증 방식을 설계</li>
-        <li>LightGBM, CNN, GRU, TCN 등 21개 설정을 비교하고, CNN 예측 3개를 평균해 기준 LightGBM보다 검증 손실을 15.4% 줄임</li>
-        <li>남은 오차의 주된 원인이 여러 발전소에 함께 영향을 주는 구름 예보 오차임을 확인하고, 외부 기상예보(GFS)의 습도 정보를 추가</li>
+        <li><strong>데이터 분석:</strong> 발전량 약 439만 건과 두 업체의 기상예보를 조사해, 발전소마다 다른 기록 기간, 장기간 0으로 남은 발전량, 예보 누락을 찾고 학습과 검증 방식에 반영</li>
+        <li><strong>모델 비교:</strong> LightGBM, MLP, CNN, GRU, TCN의 21개 설정을 같은 조건에서 비교. 하루 전체의 예보를 입력받는 CNN 3개를 평균해 기준 LightGBM보다 검증 손실을 15.4% 줄임</li>
+        <li><strong>오차 분석:</strong> CNN 4개를 평균한 뒤에도 남은 낮 시간 오차의 91%가 네 모델이 모두 같은 방향으로 틀린 구간임을 확인. 모델을 더 섞기보다 날씨 정보를 보완하는 쪽으로 방향 전환</li>
+        <li><strong>원인 추적:</strong> 손실의 84%가 전국 발전소에 공통으로 생기는 시간대별 오차이고, 구름 예보의 오차가 주된 원인임을 확인</li>
+        <li><strong>개선:</strong> 외부 기상예보(GFS)의 습도 정보를 추가해 3개 연도 검증에서 손실을 추가로 1.07% 줄임</li>
       </ul>
       <ul data-lang="en">
-        <li>Investigated uneven record lengths, long stretches of zero output, and missing forecasts to design training and validation</li>
-        <li>Compared 21 setups including LightGBM, CNN, GRU, and TCN; averaging three CNN runs cut validation loss by 15.4% against the LightGBM baseline</li>
-        <li>Traced most of the remaining error to cloud forecast errors shared across plants, and added humidity data from an external weather forecast (GFS)</li>
+        <li><strong>Analysis:</strong> Examined about 4.39 million generation records and forecasts from two providers, found uneven record lengths, long stretches of zero output, and missing forecasts, and reflected them in training and validation</li>
+        <li><strong>Model comparison:</strong> Compared 21 setups of LightGBM, MLP, CNN, GRU, and TCN under the same conditions. Averaging three CNNs that read a full day of forecasts cut validation loss by 15.4% against the LightGBM baseline</li>
+        <li><strong>Error analysis:</strong> Even after averaging four CNNs, 91% of the remaining daytime error came from hours when all four missed in the same direction, so I turned from mixing more models to improving the weather information</li>
+        <li><strong>Root cause:</strong> Found that 84% of the loss was hourly error shared by plants nationwide, driven mainly by errors in cloud forecasts</li>
+        <li><strong>Improvement:</strong> Added humidity data from an external weather forecast (GFS), cutting loss by a further 1.07% across three validation years</li>
       </ul>
       <div class="tags"><span>Python</span><span>CNN</span><span>TCN</span><span>LightGBM</span><span>GFS</span></div>
     </div>
