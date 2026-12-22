@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko"
+      data-title-ko="프로젝트 · 윤상진"
+      data-title-en="Projects · Sangjin Yoon"
+      data-desc-ko="연구, 산업, 수업 프로젝트 목록."
+      data-desc-en="Research, industry, and coursework projects.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로젝트 · 윤상진</title>
+<meta name="description" content="연구, 산업, 수업 프로젝트 목록.">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/lang.js"></script>
+</head>
+
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">sangjinYoon</a>
+    <div class="nav-links">
+      <a href="../education/"><span data-lang="ko">학업</span><span data-lang="en">Education</span></a>
+      <a href="../projects/" aria-current="page"><span data-lang="ko">프로젝트</span><span data-lang="en">Projects</span></a>
+      <a href="../experience/"><span data-lang="ko">경험</span><span data-lang="en">Experience</span></a>
+      <span class="lang" role="group" aria-label="언어 / Language">
+        <button type="button" data-set-lang="ko">KO</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-set-lang="en">EN</button>
+      </span>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <div class="page-head">
+    <h1 class="page-title"><span data-lang="ko">프로젝트</span><span data-lang="en">Projects</span></h1>
+    <p class="lead" data-lang="ko">연구, 산업 현장, 수업에서 진행한 작업입니다.</p>
+    <p class="lead" data-lang="en">Work from research, industry, and coursework.</p>
+    <div class="links"><a href="https://github.com/sangjinyoon78?tab=repositories" target="_blank" rel="noopener"><span data-lang="ko">GitHub 전체 보기</span><span data-lang="en">All repositories on GitHub</span></a></div>
+  </div>
+
+  <h2 class="sec-h"><span data-lang="ko">연구 · 산업</span><span data-lang="en">Research and industry</span></h2>
+
+  <div class="entries">
+    <div class="when">2026 — <span data-lang="ko">현재</span><span data-lang="en">present</span></div>
+    <div class="what">
+      <h3 id="lithium"><span data-lang="ko">리튬 생산공정 온톨로지 기반 AI Agent</span><span data-lang="en">Ontology-based AI agent for lithium manufacturing</span></h3>
+      <p class="where"><span data-lang="ko">포스코홀딩스 · 포스코필바라리튬솔루션(P-PLS)</span><span data-lang="en">POSCO HOLDINGS · POSCO Pilbara Lithium Solution (P-PLS)</span></p>
+      <p data-lang="ko">리튬 생산공정의 설비, 물질 흐름, 데이터의 관계를 온톨로지로 만들고, 공정에 관한 질문에 근거와 함께 답하는 AI 에이전트를 설계했습니다.</p>
+      <p data-lang="en">I modelled how equipment, material flows, and data relate across a lithium plant, and designed an AI agent that answers process questions with supporting evidence.</p>
+      <ul data-lang="ko">
+        <li>광양 현장에서 엔지니어·운전 담당자와 논의해 요구사항을 기술 과제로 구체화</li>
+        <li>장애 이력과 데이터 여건을 평가해 현장에서 쓸 수 있는 과제 중심으로 우선순위 조정</li>
+        <li>6단계 공정 모델링, SQLite 스키마 설계, 웹 기반 온톨로지 탐색 프로토타입 개발</li>
+      </ul>
+      <ul data-lang="en">
+        <li>Worked on site in Gwangyang with engineers and operators to turn field needs into technical tasks</li>
+        <li>Assessed failure history and data readiness, then reprioritised toward what the plant could use</li>
+        <li>Modelled a six-stage process, designed the SQLite schema, and built a web prototype for exploring the ontology</li>
+      </ul>
+      <div class="tags"><span>Python</span><span>SQLite</span><span><span data-lang="ko">온톨로지</span><span data-lang="en">Ontology</span></span><span>LLM Agent</span></div>
+    </div>
+
+    <div class="when">2026 — <span data-lang="ko">현재</span><span data-lang="en">present</span></div>
+    <div class="what">
+      <h3 id="esg"><span data-lang="ko">AI 기반 ESG 정성원고 관리시스템</span><span data-lang="en">AI-based management system for ESG narrative reporting</span></h3>
+      <p class="where"><span data-lang="ko">포스코홀딩스 · ESG사무국</span><span data-lang="en">POSCO HOLDINGS · ESG Secretariat</span></p>
+      <p data-lang="ko">지속가능경영보고서의 원고를 작성부터 검증까지 AI로 관리하는 시스템을 구축하는 프로젝트입니다. 저는 평가기관의 요구사항을 정리해 보고서의 근거와 연결하는 매핑 에이전트를 맡고 있습니다.</p>
+      <p data-lang="en">A project to build an AI system that manages sustainability report content from drafting to verification. I work on the mapping agent, which organises what rating agencies ask for and links it to evidence in the report.</p>
+      <ul data-lang="ko">
+        <li>KCGS와 MSCI 평가 기준에서 세부 요구사항을 추출하고 요구 내용, 조건, 범위, 출처로 구조화</li>
+        <li>요구 내용과 대상, 범위, 조건, 예외가 모두 같을 때만 하나의 데이터 포인트(DP)로 통합하고, 비슷하지만 다른 요구사항은 구분</li>
+        <li>DP를 보고서의 근거 문단과 연결하고 충족 여부를 판단하는 단계로 이어지도록 설계</li>
+      </ul>
+      <ul data-lang="en">
+        <li>Extract detailed requirements from KCGS and MSCI criteria and structure them by content, condition, scope, and source</li>
+        <li>Merge requirements into a single data point only when content, subject, scope, conditions, and exceptions all match, and keep similar but different ones apart</li>
+        <li>Design the output to feed the next step: linking each data point to evidence in the report and judging whether it is met</li>
+      </ul>
+      <div class="tags"><span>LLM</span><span><span data-lang="ko">요구사항 구조화</span><span data-lang="en">Requirement Structuring</span></span><span><span data-lang="ko">의미 기반 매핑</span><span data-lang="en">Semantic Mapping</span></span><span>ESG</span></div>
+    </div>
+
+    <div class="when">2026</div>
+    <div class="what">
+      <h3 id="ecg"><span data-lang="ko">ECG 진단을 위한 진폭·리듬 정보 복원</span><span data-lang="en">Amplitude and rhythm recovery for ECG diagnosis</span></h3>
+      <p class="where"><span data-lang="ko">Service Intelligence Lab · 논문 최우수상</span><span data-lang="en">Service Intelligence Lab · Best Paper Award</span></p>
+      <p data-lang="ko">범용 시계열 파운데이션 모델은 심전도를 임베딩할 때 진단에 중요한 진폭과 리듬 정보를 충분히 보존하지 못합니다. 이 정보를 다시 결합해, 모델을 재학습하지 않고 분류 성능을 높였습니다.</p>
+      <p data-lang="en">General-purpose time series foundation models lose amplitude and rhythm information that matters for diagnosis when they embed an ECG. This work adds that information back and improves classification without retraining the backbone.</p>
+      <ul data-lang="ko">
+        <li>24차원 진폭 특성과 18차원 리듬 특성을 동결된 MOMENT·LPTM 임베딩에 결합하고 선형 분류기만 학습</li>
+        <li>전체 라벨 조건에서 PTB-XL 4개 과제, CPSC2018, CSN 모두 성능 향상</li>
+        <li>PTB-XL 리듬 분류 AUROC: MOMENT 91.61 → 95.18, LPTM 91.06 → 95.22</li>
+      </ul>
+      <ul data-lang="en">
+        <li>Fused 24 amplitude and 18 rhythm features into frozen MOMENT and LPTM embeddings, training only a linear classifier</li>
+        <li>Improved all four PTB-XL tasks, CPSC2018, and CSN when using the full label set</li>
+        <li>PTB-XL rhythm AUROC: MOMENT 91.61 → 95.18, LPTM 91.06 → 95.22</li>
+      </ul>
+      <div class="tags"><span>Python</span><span>MOMENT</span><span>LPTM</span><span>NeuroKit2</span></div>
+    </div>
+
+    <div class="when">2026</div>
+    <div class="what">
+      <h3 id="mobiscope"><a href="https://github.com/jayjoo21/vehicle-defect-agent" target="_blank" rel="noopener"><span data-lang="ko">MOBISCOPE — 차량 결함 조기 탐지 AI 에이전트</span><span data-lang="en">MOBISCOPE — early vehicle-defect detection agent</span></a></h3>
+      <p class="where"><span data-lang="ko">서울대학교 데이터사이언스대학원 연구 인턴 · 5인 팀</span><span data-lang="en">Research internship, SNU Graduate School of Data Science · team of five</span></p>
+      <p data-lang="ko">미국 NHTSA에 접수된 소비자 불만에서 리콜 이전의 결함 신호를 찾는 에이전트입니다. 저는 불만 원문을 조사 가능한 데이터로 바꾸는 구조화 모듈을 맡았습니다.</p>
+      <p data-lang="en">An agent that looks for defect signals in US NHTSA consumer complaints before a recall is issued. I built the module that turns free-text complaints into structured data.</p>
+      <ul data-lang="ko">
+        <li>현대·기아 전장·소프트웨어 관련 불만 16,964건 분석</li>
+        <li>Gemini 구조화에 self-consistency, LLM-as-a-Judge, 사람 검토를 적용</li>
+        <li>과거 데이터를 되감은 평가에서 Kia EV9 결함 신호를 공식 리콜 10일 전에 포착</li>
+      </ul>
+      <ul data-lang="en">
+        <li>Analysed 16,964 Hyundai and Kia complaints on electrical and software issues</li>
+        <li>Combined Gemini structuring with self-consistency, LLM-as-a-Judge, and human review</li>
+        <li>In a backtest on past data, flagged a Kia EV9 defect signal 10 days before the official recall</li>
+      </ul>
+      <div class="tags"><span>Python</span><span>Gemini</span><span>LLM-as-a-Judge</span></div>
+      <div class="links"><a href="https://github.com/jayjoo21/vehicle-defect-agent" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/jayjoo21/vehicle-defect-agent/commits/main/?author=sangjinyoon78" target="_blank" rel="noopener"><span data-lang="ko">내 커밋</span><span data-lang="en">My commits</span></a><a href="https://vehicle-defect-agent.onrender.com/" target="_blank" rel="noopener"><span data-lang="ko">데모</span><span data-lang="en">Demo</span></a></div>
+    </div>
+
+    <div class="when">2026</div>
+    <div class="what">
+      <h3 id="biosignal"><a href="https://github.com/sangjinyoon78/biosignal-site" target="_blank" rel="noopener"><span data-lang="ko">생체신호 데이터셋 정리 사이트 구축</span><span data-lang="en">Building a biosignal dataset reference site</span></a></h3>
+      <p class="where">Service Intelligence Lab</p>
+      <p data-lang="ko">ECG, EEG, EMG 공개 데이터셋을 조사해 한곳에 정리한 문서 사이트입니다. 신호별 개요와 연구 동향, 전처리 방법, 데이터셋별 상세 정보를 담았고 연구실 동료와 함께 만들었습니다.</p>
+      <p data-lang="en">A documentation site that surveys public ECG, EEG, and EMG datasets. It covers signal basics, research trends, preprocessing, and details for each dataset, and was built with a labmate.</p>
+      <div class="tags"><span>MkDocs</span><span>Python</span></div>
+      <div class="links"><a href="https://github.com/sangjinyoon78/biosignal-site" target="_blank" rel="noopener">GitHub</a><a href="https://sangjinyoon78.github.io/biosignal-site/" target="_blank" rel="noopener"><span data-lang="ko">사이트</span><span data-lang="en">Site</span></a></div>
+    </div>
+  </div>
+
+  <h2 class="sec-h"><span data-lang="ko">수업 · 개인</span><span data-lang="en">Coursework and personal</span></h2>
+
+  <div class="entries">
+    <div class="when">2026</div>
+    <div class="what">
+      <h3 id="black-litterman"><a href="https://github.com/sangjinyoon78/-AI-for-finance-project" target="_blank" rel="noopener"><span data-lang="ko">개인화 Black–Litterman 포트폴리오</span><span data-lang="en">Personalized Black–Litterman portfolio</span></a></h3>
+      <p class="where"><span data-lang="ko">금융인공지능 · 개인 프로젝트</span><span data-lang="en">AI for Finance · individual project</span></p>
+      <p data-lang="ko">증권사 보고서의 전망과 투자자의 확신도를 포트폴리오 비중으로 바꾸는 웹 서비스입니다. LLM은 보고서 요약만 맡고, 비중은 Black–Litterman 모형과 평균-분산 최적화로 계산합니다.</p>
+      <p data-lang="en">A web service that turns analyst reports and an investor’s own confidence into portfolio weights. The LLM only summarises reports; weights come from the Black–Litterman model and mean-variance optimization.</p>
+      <div class="tags"><span>Next.js</span><span>FastAPI</span><span>CVXPY</span><span>Llama 3.3</span></div>
+      <div class="links"><a href="https://github.com/sangjinyoon78/-AI-for-finance-project" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+
+    <div class="when">2025</div>
+    <div class="what">
+      <h3><span data-lang="ko">저속노화 식단 최적화</span><span data-lang="en">Slow-aging meal plan optimization</span></h3>
+      <p class="where"><span data-lang="ko">생산운영관리 · 3인 팀</span><span data-lang="en">Industrial Operations Management · team of three</span></p>
+      <p data-lang="ko">교내 급식 영양사를 인터뷰해 예산, 영양, 메뉴 구성 제약을 모델링했습니다. 혼합정수계획으로 식단을 만들고 RAG와 Gemini로 메뉴의 조화를 보정했습니다. 자체 정의한 저속노화 점수는 기존 식단보다 약 96% 높아졌습니다.</p>
+      <p data-lang="en">Interviewed the campus nutritionist to model budget, nutrition, and menu constraints. A mixed-integer program builds the plan, and RAG with Gemini refines how dishes fit together. Our own slow-aging score rose about 96% over existing menus.</p>
+      <div class="tags"><span>Gurobi</span><span>MIP</span><span>RAG</span><span>Gemini</span></div>
+    </div>
+
+    <div class="when">2025</div>
+    <div class="what">
+      <h3><span data-lang="ko">화가 작품 분류</span><span data-lang="en">Painter classification</span></h3>
+      <p class="where"><span data-lang="ko">기초 인공지능 프로그래밍 II</span><span data-lang="en">Introduction to AI Programming II</span></p>
+      <p data-lang="ko">ResNet 기반 CNN을 직접 설계해 화가 11명의 작품을 분류했습니다. 테스트 정확도 95.6%로 수강생 상위 6%였습니다.</p>
+      <p data-lang="en">Designed a ResNet-based CNN that classifies works by 11 painters. Test accuracy was 95.6%, in the top 6% of the class.</p>
+      <div class="tags"><span>CNN</span><span>ResNet</span></div>
+    </div>
+
+    <div class="when">2025</div>
+    <div class="what">
+      <h3><span data-lang="ko">구리 선물 가격 시계열 분석</span><span data-lang="en">Copper futures time series analysis</span></h3>
+      <p class="where"><span data-lang="ko">시계열 분석</span><span data-lang="en">Time-series Analysis</span></p>
+      <p data-lang="ko">ARIMA, GARCH, LSTM을 비교했습니다. 평균 움직임은 ARIMA로 충분했고, 변동성은 GARCH를 더해야 설명됐습니다.</p>
+      <p data-lang="en">Compared ARIMA, GARCH, and LSTM. ARIMA was enough for the mean; explaining volatility required adding GARCH.</p>
+      <div class="tags"><span>ARIMA</span><span>GARCH</span><span>LSTM</span></div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>&copy; 2026 <span data-lang="ko">윤상진</span><span data-lang="en">Sangjin Yoon</span>. Hosted by <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>.</p>
+  </div>
+</footer>
+
+<script src="../assets/edit.js"></script>
+
+</body>
+</html>
